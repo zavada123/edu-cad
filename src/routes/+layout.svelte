@@ -17,3 +17,12 @@
 </svelte:head>
 
 {@render children?.()}
+
+
+<style>
+  /* The browser gives body a margin of 8px. With the editor at 100dvh, the page was 16px taller
+     than the window and showed a scroll bar. */
+  :global(body) {
+    margin: 0;
+  }
+</style>

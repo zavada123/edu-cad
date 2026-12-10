@@ -33,6 +33,12 @@
 
   // Aksefarger (matcher scene-verktøylinjen) + normalisering for rotasjons-sliderne.
   const ROT_AXIS_COLORS = ['#d33', '#2a7', '#07c'];  // X, Y, Z
+  // Size fields: full names (a short «Г» was not clear) and a tooltip with the direction of each size.
+  const sizeAxes = $derived([
+    { name: config.texts.transformSizeWidthName, tip: config.texts.transformSizeWidthTip },
+    { name: config.texts.transformSizeDepthName, tip: config.texts.transformSizeDepthTip },
+    { name: config.texts.transformSizeHeightName, tip: config.texts.transformSizeHeightTip },
+  ]);
   function normRot(v: number): number {
     return ((v % 360) + 360) % 360;  // til [0, 360)
   }
@@ -346,10 +352,10 @@
     <div class="prop-section">
       <h4 class="property-label">{config.texts.transformSizeLabel}</h4>
       <div class="vec3">
-        {#each [config.texts.transformSizeWidthShort, config.texts.transformSizeDepthShort, config.texts.transformSizeHeightShort] as axis, i}
+        {#each sizeAxes as { name: axis, tip }, i}
           {@const sketchLocked = single.kind === 'sketch' && (i === 0 || i === 1)}
           <div class="dim-field">
-            <label for="size-{axis}">{axis}</label>
+            <label for="size-{axis}" title={tip}>{axis}</label>
             <div class="input-row">
               {#if store.inputMode === 'touch' && !sketchLocked}
                 <button type="button" class="step-btn" onclick={() => patch('size', i as 0|1|2, Math.max(1, single.size[i] - 1))} aria-label={interpolate(config.texts.transformDecreaseSize, { axis })}>−</button>
@@ -491,9 +497,9 @@
     <div class="prop-section">
       <h4 class="property-label">{config.texts.transformGroupSizeLabel}</h4>
       <div class="vec3">
-        {#each [config.texts.transformSizeWidthShort, config.texts.transformSizeDepthShort, config.texts.transformSizeHeightShort] as axis, i}
+        {#each sizeAxes as { name: axis, tip }, i}
           <div class="dim-field">
-            <label for="gsize-{axis}">{axis}</label>
+            <label for="gsize-{axis}" title={tip}>{axis}</label>
             <input
               id="gsize-{axis}"
               type="number"
