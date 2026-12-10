@@ -85,9 +85,12 @@ export interface AkseTexts {
   transformRotateAxis: string;       // '{axis}'
   transformRotationAxisDegrees: string; // '{axis}'
   transformSizeLabel: string;
-  transformSizeWidthShort: string;   // підпис поля ширини: B / W / Ш
-  transformSizeDepthShort: string;   // D / D / Г
-  transformSizeHeightShort: string;  // H / H / В
+  transformSizeWidthName: string;   // name of the width field and scene label
+  transformSizeDepthName: string;
+  transformSizeHeightName: string;
+  transformSizeWidthTip: string;    // tooltip: which direction the size goes
+  transformSizeDepthTip: string;
+  transformSizeHeightTip: string;
   scenePlaceHint: string;
   unitMm: string;
   exportEmpty: string;
@@ -386,9 +389,12 @@ export const NB_TEXTS: AkseTexts = {
   transformRotateAxis: 'Roter rundt {axis}-aksen',
   transformRotationAxisDegrees: 'Rotasjon rundt {axis}-aksen i grader',
   transformSizeLabel: 'Størrelse (mm)',
-  transformSizeWidthShort: 'B',
-  transformSizeDepthShort: 'D',
-  transformSizeHeightShort: 'H',
+  transformSizeWidthName: 'Bredde',
+  transformSizeDepthName: 'Dybde',
+  transformSizeHeightName: 'Høyde',
+  transformSizeWidthTip: 'Bredde: fra venstre til høyre (X-aksen)',
+  transformSizeDepthTip: 'Dybde: fra forsiden til baksiden (Y-aksen)',
+  transformSizeHeightTip: 'Høyde: fra bunnen til toppen (Z-aksen)',
   scenePlaceHint: 'Klikk på arbeidsflaten for å plassere figuren — eller trykk Esc for å avbryte',
   unitMm: 'mm',
   exportEmpty: 'Prosjektet er tomt eller består bare av hull — ingenting å printe.',
@@ -671,9 +677,12 @@ export const EN_TEXTS: AkseTexts = {
   transformRotateAxis: 'Rotate around the {axis} axis',
   transformRotationAxisDegrees: 'Rotation around the {axis} axis in degrees',
   transformSizeLabel: 'Size (mm)',
-  transformSizeWidthShort: 'W',
-  transformSizeDepthShort: 'D',
-  transformSizeHeightShort: 'H',
+  transformSizeWidthName: 'Width',
+  transformSizeDepthName: 'Depth',
+  transformSizeHeightName: 'Height',
+  transformSizeWidthTip: 'Width: from left to right (X axis)',
+  transformSizeDepthTip: 'Depth: from front to back (Y axis)',
+  transformSizeHeightTip: 'Height: from bottom to top (Z axis)',
   scenePlaceHint: 'Click the work plane to place the shape — or press Esc to cancel',
   unitMm: 'mm',
   exportEmpty: 'The project is empty or only has holes — nothing to print.',
@@ -956,9 +965,12 @@ export const UK_TEXTS: AkseTexts = {
   transformRotateAxis: 'Повернути навколо осі {axis}',
   transformRotationAxisDegrees: 'Кут повороту навколо осі {axis} у градусах',
   transformSizeLabel: 'Розмір (мм)',
-  transformSizeWidthShort: 'Ш',
-  transformSizeDepthShort: 'Г',
-  transformSizeHeightShort: 'В',
+  transformSizeWidthName: 'Довжина',
+  transformSizeDepthName: 'Ширина',
+  transformSizeHeightName: 'Висота',
+  transformSizeWidthTip: 'Довжина: зліва направо (вісь X)',
+  transformSizeDepthTip: 'Ширина: спереду назад (вісь Y)',
+  transformSizeHeightTip: 'Висота: знизу вгору (вісь Z)',
   scenePlaceHint: 'Клацни на робочій площині, щоб поставити фігуру, або натисни Esc, щоб скасувати',
   unitMm: 'мм',
   exportEmpty: 'Проєкт порожній або в ньому лише отвори: друкувати нічого.',
@@ -974,7 +986,7 @@ export const UK_TEXTS: AkseTexts = {
   transformDecreaseSize: 'Зменшити розмір {axis}',
   transformIncreaseSize: 'Збільшити розмір {axis}',
   transformSketchLockedTooltip: 'Змінюється в редакторі креслення',
-  transformSizeSketchHint: 'Ширину й глибину змінюють у редакторі креслення.',
+  transformSizeSketchHint: 'Довжину й ширину змінюють у редакторі креслення.',
   transformScaleLabel: 'Масштаб (%)',
   transformScaleSketchLockedTooltip: 'Масштабується в редакторі креслення',
   transformScalePercentTooltip: 'Відсоток від поточного розміру',
@@ -1006,10 +1018,10 @@ export const UK_TEXTS: AkseTexts = {
   transformAlignBottomCenter: 'Внизу по центру',
   transformAlignBottomRight: 'Внизу праворуч',
   transformDistributeLabel: 'Розподілити рівномірно',
-  transformDistributeWidthTooltip: 'Однакові проміжки між фігурами по ширині',
-  transformDistributeWidth: 'По ширині',
-  transformDistributeDepthTooltip: 'Однакові проміжки між фігурами по глибині',
-  transformDistributeDepth: 'По глибині',
+  transformDistributeWidthTooltip: 'Однакові проміжки між фігурами по довжині',
+  transformDistributeWidth: 'По довжині',
+  transformDistributeDepthTooltip: 'Однакові проміжки між фігурами по ширині',
+  transformDistributeDepth: 'По ширині',
   transformGroupScaleLabel: 'Масштаб (%)',
   transformGroupScaleTooltip: 'Відсоток від поточного розміру',
   transformGroupScalePercent: 'Масштаб групи у відсотках',

@@ -28,6 +28,11 @@
   // Kameraets startvinkel (Hjem). Brukes både ved oppsett og av resetCameraView().
   // Løftet Y gir et tydeligere ovenfra-perspektiv på arbeidsplaten ved oppstart.
   const HOME_CAMERA_POS: [number, number, number] = [0, 200, 280];
+
+  /** Tooltip of a size label in the scene: the direction of the size (X, Y or Z). */
+  function sizeTip(axis: 0 | 1 | 2): string {
+    return [config.texts.transformSizeWidthTip, config.texts.transformSizeDepthTip, config.texts.transformSizeHeightTip][axis];
+  }
   const HOME_CAMERA_TARGET: [number, number, number] = [0, 30, 0];
 
   let containerEl: HTMLDivElement;
@@ -863,12 +868,12 @@
     // For sketch-shapes endres B og D inne i Plantegning-editoren, ikke her —
     // skjul dem så de ikke ser ut til å være redigerbare.
     if (!isSketch) {
-      addLabel(s.id, 'size', 0, config.texts.transformSizeWidthShort, s.size[0],
+      addLabel(s.id, 'size', 0, config.texts.transformSizeWidthName, s.size[0],
         new THREE.Vector3(px, pz - h / 2, -py + d / 2 + offset));
-      addLabel(s.id, 'size', 1, config.texts.transformSizeDepthShort, s.size[1],
+      addLabel(s.id, 'size', 1, config.texts.transformSizeDepthName, s.size[1],
         new THREE.Vector3(px - w / 2 - offset, pz - h / 2, -py));
     }
-    addLabel(s.id, 'size', 2, config.texts.transformSizeHeightShort, s.size[2],
+    addLabel(s.id, 'size', 2, config.texts.transformSizeHeightName, s.size[2],
       new THREE.Vector3(px + w / 2 + offset, pz, -py - d / 2));
 
     const cornerZ = Math.round(pz - h / 2);
@@ -928,9 +933,9 @@
     const offset = 10;
     const ids = shapes.map((s) => s.id);
 
-    addGroupSizeLabel(ids, 0, config.texts.transformSizeWidthShort, w, new THREE.Vector3(cx, cz - h / 2, -cy + d / 2 + offset));
-    addGroupSizeLabel(ids, 1, config.texts.transformSizeDepthShort, d, new THREE.Vector3(cx - w / 2 - offset, cz - h / 2, -cy));
-    addGroupSizeLabel(ids, 2, config.texts.transformSizeHeightShort, h, new THREE.Vector3(cx + w / 2 + offset, cz, -cy - d / 2));
+    addGroupSizeLabel(ids, 0, config.texts.transformSizeWidthName, w, new THREE.Vector3(cx, cz - h / 2, -cy + d / 2 + offset));
+    addGroupSizeLabel(ids, 1, config.texts.transformSizeDepthName, d, new THREE.Vector3(cx - w / 2 - offset, cz - h / 2, -cy));
+    addGroupSizeLabel(ids, 2, config.texts.transformSizeHeightName, h, new THREE.Vector3(cx + w / 2 + offset, cz, -cy - d / 2));
 
     const cornerZ = Math.round(minZ);
     addGroupZLiftLabel(ids, cornerZ, new THREE.Vector3(cx, cz + h / 2 + offset, -cy));
@@ -1000,6 +1005,7 @@
     div.className = 'akse-dim-label';
     div.style.cssText = DIM_LABEL_CSS;
     div.textContent = `${abbr}: ${Math.round(currentValue)} ${config.texts.unitMm}`;
+    div.title = sizeTip(axis);
 
     div.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1226,6 +1232,7 @@
     div.className = 'akse-dim-label';
     div.style.cssText = DIM_LABEL_CSS;
     div.textContent = `${abbr}: ${Math.round(value)} ${config.texts.unitMm}`;
+    div.title = sizeTip(axis);
 
     div.addEventListener('click', (e) => {
       e.stopPropagation();
